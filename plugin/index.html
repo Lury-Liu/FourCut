@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head>
+<body><div class="app">
+<nav class="tabs" aria-label="导出步骤">
+<button id="tab-source" class="tab active">01　选择序列</button><button id="tab-tracks" class="tab">02　字幕与 BGM</button><button id="tab-output" class="tab">03　输出到 ME</button>
+</nav>
+<main class="workspace">
+<section id="page-source">
+<div class="surface"><div class="section-row"><p id="source" class="project-path">先在 Premiere 中打开工程。</p><button id="read">刷新序列</button></div>
+<p id="recognition" class="caption source-action">正在自动识别字幕…</p></div>
+<div class="list-toolbar"><p id="sequence-count" class="caption">尚未读取序列</p><button id="toggle-copies" class="text-button" hidden>显示副本</button><button id="select-visible" class="text-button">全选当前列表</button></div>
+<div id="sequences"><p class="empty">刷新序列后，勾选要导出的集数。</p></div></section>
+<section id="page-tracks" hidden>
+<div class="section-row track-selector"><label for="track-sequence">当前序列</label><select id="track-sequence" aria-label="当前轨道序列"></select></div>
+<div class="srt-row" title="读取已保存字幕；入出点模式从 0 计时，整轨模式保留序列时间。"><label for="srt-track">SRT</label><select id="srt-track" aria-label="SRT 字幕轨"></select><select id="srt-range" aria-label="SRT 范围"><option value="marks">入出点</option><option value="all">整轨</option></select><button id="srt-export">导出 SRT</button></div>
+<div id="tracks"><p class="empty">先读取序列，再查看轨道。</p></div></section>
+<section id="page-output" hidden>
+<div class="surface matrix"><div class="matrix-row matrix-head"><span>版本</span><span>画面字幕</span><span>BGM</span></div>
+<div class="matrix-row"><label class="version-choice"><input type="checkbox" value="review" checked aria-label="导出审片版"><strong>审片版</strong></label><span>仅英文</span><span>保留</span></div><div class="matrix-row"><label class="version-choice"><input type="checkbox" value="clean" checked aria-label="导出纯净版"><strong>纯净版</strong></label><span>无字幕</span><span>保留</span></div>
+<div class="matrix-row"><label class="version-choice"><input type="checkbox" value="water" checked aria-label="导出清水版"><strong>清水版</strong></label><span>无字幕</span><span>关闭</span></div><div class="matrix-row"><label class="version-choice"><input type="checkbox" value="domestic" checked aria-label="导出国内版"><strong>国内版</strong></label><span>中文 + 英文</span><span>保留</span></div></div>
+<h3 class="output-heading">输出设置</h3><div class="surface">
+<div class="file-field"><label>编码</label><div class="file-row"><span id="encoding">正在准备默认配置…</span></div></div>
+<div class="file-field"><label>导出范围</label><div class="file-row"><span>序列入点 → 出点</span></div></div>
+<div id="folder-field" class="file-field"><label>保存位置</label><div class="file-row"><span id="folder-name">选择输出文件夹</span><button id="folder">选择</button></div></div></div>
+<p class="footnote">英文字幕/序列名.srt · 自动随视频入出点导出。<br>H.264 · 每个文件约300 MB，实际体积随画面浮动。</p></section>
+</main>
+<aside id="status-area" class="status-area"><pre id="status" aria-live="polite">尚未提交任务。</pre><button id="toggle-status" class="status-toggle" aria-expanded="false" aria-label="展开或收起任务状态"><span id="status-toggle-label">展开</span></button></aside>
+<footer class="action-bar"><div class="selection-summary"><strong id="selected-total">0 集</strong><span id="job-total">0 个视频任务</span></div><div class="footer-actions"><button id="preview" hidden>核对任务</button><button id="queue" class="primary" disabled hidden>加入 ME 队列</button><button id="next" class="primary">下一步：轨道</button></div></footer>
+</div><script src="main.js"></script></body></html>

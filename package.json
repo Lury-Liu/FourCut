@@ -1,0 +1,20 @@
+{
+  "name": "fourcut",
+  "version": "0.1.16",
+  "private": true,
+  "description": "四版导出 — Premiere Pro to Media Encoder",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:ui": "node scripts/check-ui.js",
+    "build": "node scripts/build.js",
+    "inspect": "node scripts/inspect.js"
+  },
+  "dependencies": {
+    "fast-xml-parser": "5.12.1",
+    "fflate": "0.8.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "esbuild": "0.25.12"
+  }
+}
