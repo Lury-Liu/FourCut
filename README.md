@@ -2,6 +2,8 @@
 
 独立的 Premiere Pro UXP 面板。按所选版本为每集建立独立序列副本，按轨道设置字幕和 BGM，再发送到 Media Encoder。要求 PR 25.6 或更高版本及可连接的 ME。
 
+下载最新版安装包与使用说明：[GitHub Releases](https://github.com/Lury-Liu/FourCut/releases/latest)。
+
 | 版本 | 烧录字幕 | BGM | 人物原声与音效 |
 | --- | --- | --- | --- |
 | 审查版 | 英文 | 保留 | 沿用原序列 |
