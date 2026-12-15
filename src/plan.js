@@ -5,6 +5,10 @@ const versions = [
     { id: 'domestic', name: '国内版', folder: '国内', languages: ['zh', 'en', 'mixed'], bgm: true }
 ];
 function filename(name) { return name.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').replace(/[. ]+$/, '') || '序列'; }
+function reviewBasename(name) {
+    const match = /^(?:EP\s*)?(\d+)$/i.exec(name.trim());
+    return match ? 'EP' + match[1].padStart(2, '0') : filename(name);
+}
 function plan(inventory, roles, versionIds = versions.map(v => v.id)) {
     const chosen = versions.filter(v => versionIds.includes(v.id));
     if (!chosen.length) throw new Error('请至少选择一个导出版本');
@@ -18,7 +22,7 @@ function plan(inventory, roles, versionIds = versions.map(v => v.id)) {
         audioMutes: inventory.audio.map(t => roles.bgm.includes(t.id) ? !v.bgm : t.muted),
         bgmTracks: inventory.audio.map(t => roles.bgm.includes(t.id)),
         videoMutes: inventory.video.map(t => t.muted),
-        basename: filename(inventory.name),
+        basename: v.id === 'review' ? reviewBasename(inventory.name) : filename(inventory.name),
         copyName: filename(inventory.name) + '_' + v.name,
         preset: v.languages.length ? 'burn' : 'none'
     }));

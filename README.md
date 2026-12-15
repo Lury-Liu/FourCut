@@ -9,6 +9,8 @@
 | 清水版 | 无 | 关闭 |
 | 国内版 | 中英双语 | 保留 |
 
+审片文件夹中的视频按集数命名。例如，序列 9 和 10 分别导出为 EP09.mp4 和 EP10.mp4。其他版本和英文字幕沿用原序列名。
+
 ## 安装
 
 Windows 需 Premiere Pro 25.6 或更高版本，视频导出需 Adobe Media Encoder。[下载最新版 CCX](https://github.com/Lury-Liu/FourCut/releases/latest)，双击安装。在 Premiere 中打开「窗口 → UXP 插件 → 四版导出」。

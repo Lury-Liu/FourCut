@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FourCut 安装与使用说明</title><style>body{max-width:850px;margin:40px auto;padding:0 24px;color:#243142;background:#f7f8fa;font:16px/1.8 "Microsoft YaHei",sans-serif}h1{font-size:26px}h2{font-size:20px;margin-top:32px;border-bottom:1px solid #d8dfe8;padding-bottom:8px}p{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#185bc4}@media print{body{background:white;margin:0;font-size:11pt}h2{break-after:avoid}}</style><h1>四版导出 FourCut 0.1.17｜Windows 快速指南</h1><p></p>
+<p>安装
+安装 Premiere Pro 25.6 或更高版本、Creative Cloud 和可连接的 Media Encoder。保存工程并退出 Premiere，解压下载包，双击 .ccx，在 Creative Cloud 中确认安装。</p>
+<p>首次导出
+1. 打开工程副本，在「窗口 → UXP 插件 → 四版导出」打开面板。
+2. 给每集设置入点和出点，保存工程。勾选序列，在「字幕与 BGM」核对原生字幕轨和音乐轨。
+3. 选择版本：审查版含英文字幕和音乐；纯净版仅保留音乐；清水版关闭字幕和音乐；国内版含中英字幕和音乐。四版均保留原声与音效。
+4. 选择输出目录，点击「加入 ME 队列」。在 Media Encoder 中启动编码，完成后再清理副本。首次先试导一集，检查字幕同步和声音。</p>
+<p>审片文件夹中的视频按集数命名。例如，序列 9 和 10 分别导出为 EP09.mp4 和 EP10.mp4。其他版本和英文字幕沿用原序列名。</p>
+<p>字幕与补导
+每集自动生成一份英文 SRT，要求入出点内有英文原生字幕。单独导字幕时，选轨道并点击「导出 SRT」，可按入出点或整轨导出。
+部分任务入队失败时，先对照 batch.json 和 ME 队列，再点「新建批次」补导缺少的任务。</p></html>

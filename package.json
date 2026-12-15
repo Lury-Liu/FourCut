@@ -1,6 +1,6 @@
 {
   "name": "fourcut",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "private": true,
   "description": "四版导出 — Premiere Pro to Media Encoder",
   "scripts": {

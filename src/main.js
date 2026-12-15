@@ -196,7 +196,7 @@ async function refreshSequences() {
     roleMap={}; for(const s of snapshot.sequences)roleMap[s.id]=loadRoles(s);
     const dataFolder=await fs.getDataFolder();
     const record=await dataFolder.createFile('last-read.json',{overwrite:true});
-    await record.write(JSON.stringify({version:'0.1.16',readAt:new Date().toISOString(),projectPath:snapshot.projectPath,captionReadError:captionReadError || null,
+    await record.write(JSON.stringify({version:'0.1.17',readAt:new Date().toISOString(),projectPath:snapshot.projectPath,captionReadError:captionReadError || null,
         sequences:snapshot.sequences.map(s=>({id:s.id,name:s.name,captions:s.captions.length,audio:s.audio.length,video:s.video.length,
             captionLanguages:roleMap[s.id].captions}))},null,2));
     $('source').textContent=snapshot.projectPath.split(/[\\/]/).pop();$('source').title=snapshot.projectPath; showSequences();showTracks();

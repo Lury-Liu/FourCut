@@ -52,7 +52,7 @@ test('four isolated clones go to ME with correct caption and BGM state; source u
     assert.deepEqual(f.submissions.map(j=>j.c),[[false,true],[true,true],[true,true],[false,false]]);
     assert.deepEqual(f.submissions.map(j=>j.a),[[false,false,false],[false,false,false],[false,true,false],[false,false,false]]);
     assert.deepEqual(f.source.Caption.map(t=>t.muted),[false,false]);assert.deepEqual(f.source.Audio.map(t=>t.muted),[false,false,false]);
-    assert.ok(f.submissions.every(j=>j.output.endsWith('/04.mp4')));
+    assert.deepEqual(f.submissions.map(j=>j.output.split('/').pop()),['EP04.mp4','04.mp4','04.mp4','04.mp4']);
     assert.deepEqual(f.submissions.map(j=>j.disabled[1]),[[false,false,false],[false,false,false],[true,true,true],[false,false,false]]);
     assert.ok(f.source.Audio.every(t=>t.clips.every(c=>!c.disabled)));
     assert.ok(ledger.every(j=>j.status==='accepted'));assert.ok(f.submissions.every(j=>j.type==='queue'));
